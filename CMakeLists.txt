@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.16)
+project(simulating_iqp_kernels CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# OpenMP paprallelization
+find_package(OpenMP REQUIRED)
+
+# CLI driver for iqp_kernel_simulated (used by test/test_iqp_simulated_vs_pennylane.py)
+add_executable(exact_simulation_cli test/exact_simulation_cli.cpp)
+target_include_directories(exact_simulation_cli PRIVATE src)
+target_link_libraries(exact_simulation_cli PRIVATE OpenMP::OpenMP_CXX)
+
