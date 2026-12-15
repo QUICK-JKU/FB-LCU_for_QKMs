@@ -12,3 +12,8 @@ add_executable(exact_simulation_cli test/exact_simulation_cli.cpp)
 target_include_directories(exact_simulation_cli PRIVATE src)
 target_link_libraries(exact_simulation_cli PRIVATE OpenMP::OpenMP_CXX)
 
+# CLI driver for sampling-based iqp_kernel 
+add_executable(sampling_simulation_cli test/sampling_simulation_cli.cpp)
+target_include_directories(sampling_simulation_cli PRIVATE src)
+target_link_libraries(sampling_simulation_cli PRIVATE OpenMP::OpenMP_CXX)
+
