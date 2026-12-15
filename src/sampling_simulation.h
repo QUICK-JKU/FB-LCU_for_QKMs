@@ -20,8 +20,8 @@ using Complex = std::complex<double>;
 struct KernelSamplingResult {
     Complex A{0, 0};
     double se_A = 0.0;
-    double kernelv = 0.0;
-    double kernelv_unbiased = 0.0;
+    double kernelv = 0.0; // kernel value output
+    double kernelv_unbiased = 0.0; // kernel value output after bias correction
     double se_kernel = 0.0;
     long long S = 0;
     long long K = 0;
@@ -83,12 +83,6 @@ public:
             T0[j] = std::exp(Complex(0.0, theta * (delta * v) * (delta * v)));
         }
 
-        // Pdist[t] = R_t(nu): distribution of nu = sum_{i>=t} d_i r_i over
-        // r_i = +-1 (sums to 1).  Built by the R-recursion
-        //   R_{t-1}(nu) = 1/2 [R_t(nu - d_t) + R_t(nu + d_t)],
-        // starting from R_n(0) = 1 (the empty sum).
-
-        // Pdist[t] = distribution of v = sum_{i>=t} d_i z_i (sums to 1).
 
         // R(nu) recursive evaluation step (can be done before sampling)
         // Saved as Pdist with only as many values as can be nonzero/reached
@@ -198,15 +192,8 @@ private:
     // One block of `rows` bit strings through the n-step table recursion.
     // If given_spins is non-null, follow those bitstrings (evaluate mode); 
     // Otherwise draw them new and return them 
-    // The T-table T_l(nu) (paper Eq. "T recursion") is stored column-major per
-    // sample: index = v * rows + c, where row v corresponds to the lattice
-    // point nu = 2v - R[t+1] at step t (only the first R[t+1]+1 rows are
-    // active).  The weight table R_l(nu) (paper Eq. "R recursion") is Pdist.
-    // Numerical-stability adaptation (not in the paper's algorithm): the
-    // amplitudes |T_l(nu)| decay exponentially, so after each bit draw the
-    // chosen branch is rescaled by 1/sqrt(M0+M1) to keep entries order-one;
-    // the discarded factors are accumulated in logp, which at the end equals
-    // log |T_n(0)|^2 = log |<b|phi(x)>|^2 (up to the middle-phase factor).
+    // T-table T_l (nu) with per sample indexing v * rows + c
+    // accumulation of marginal probabilities via log probabilities
     void walk_block(const int8_t* given_spins, std::size_t rows,
                     unsigned long long rng_seed,
                     std::vector<int8_t>* out_spins,
