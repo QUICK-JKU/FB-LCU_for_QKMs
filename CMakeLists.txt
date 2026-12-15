@@ -17,3 +17,9 @@ add_executable(sampling_simulation_cli test/sampling_simulation_cli.cpp)
 target_include_directories(sampling_simulation_cli PRIVATE src)
 target_link_libraries(sampling_simulation_cli PRIVATE OpenMP::OpenMP_CXX)
 
+# Kernel runner for dataset studies
+add_executable(dataset_runner datasets/kernel_eval/dataset_runner.cpp)
+target_include_directories(dataset_runner PRIVATE src)
+target_link_libraries(dataset_runner PRIVATE OpenMP::OpenMP_CXX)
+
+
