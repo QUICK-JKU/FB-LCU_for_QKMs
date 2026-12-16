@@ -27,4 +27,9 @@ add_executable(runtime_runner test/runtime_eval.cpp)
 target_include_directories(runtime_runner PRIVATE src)
 target_link_libraries(runtime_runner PRIVATE OpenMP::OpenMP_CXX)
 
+# Error eval
+add_executable(error_kernels test/error_kernels.cpp)
+target_include_directories(error_kernels PRIVATE src)
+target_link_libraries(error_kernels PRIVATE OpenMP::OpenMP_CXX)
+
 

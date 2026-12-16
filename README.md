@@ -1,11 +1,14 @@
 # Implementations and Experiment Data for "Efficient Classical Simulation of Quantum Kernels Based on Instantaneous Quantum Polynomial Embeddings"
 
+Data to run experiments and plots in the related publication.
+
 ## Requirements
 (see also ``requirements.txt``)
 
 ``pennylane`` and ``numpy`` for execution of comparison tests.
 
 For plots we require: ``matplotlib``, ``pandas``, ``seaborn``
+Note that all plots are rendered using latex.
 
 ## Tests
 The test build the C++ executables and then call them from the python test cases.
@@ -71,3 +74,13 @@ Runtime measurments can be performed with ``runtime_runner.py``. The script call
 
 To reproduce the plots for the time measurements we performed use ``plot/runtimes.py`` (or see the contained plot). We provide the raw data of our experiments in ``data/runtime``. It contains measurements for the exact (deterministic) classical algorithm, the sampling-based algorithm and the statevector simulation.
 Additionally we also provide the QPU execution we use for this Figure 1 in the publication.
+
+## Error evaluation
+
+The script ``test/error_evaluation.py`` runs the sampling-based classical algorithm with numbers of shots on a fixed grid and evaluates the error vs. a statevector simulation. This is done for $N$ samples, to evaluate when at least $95\%$ of all samples reached error within some $\epsilon$. We prove the script for reproducing the plot (using the runs we executed) in ``plot/plot_errors.py``. The hyperparameters for these runs can be set in the runscript:
+
+- `N`: number of features in training data (default 20)
+- `EPS_FINE`: errors to evaluate
+- `N_PAIRS`: number of feature-vector pairs (default 10)
+
+Our runs were executed for $N=20$ qubits and $N_PAIRS=200$ pairs.
