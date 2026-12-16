@@ -2,8 +2,10 @@
 
 ## Requirements
 (see also ``requirements.txt``)
+
 ``pennylane`` and ``numpy`` for execution of comparison tests.
-For plots we require: ``matplotlib``, ``pandas, ``seaborn``
+
+For plots we require: ``matplotlib``, ``pandas``, ``seaborn``
 
 ## Tests
 The test build the C++ executables and then call them from the python test cases.
@@ -58,3 +60,14 @@ For dataset studies we require: ``scikit-learn``
 Additionally, we use the dataset generating functions from [https://github.com/XanaduAI/qml-benchmarks](https://github.com/XanaduAI/qml-benchmarks). These can be checked out into ``datasets/kernel_eval/datasets`` or installed as a local package.
 Also, for supernova classification, the preprocessed dataset can be found at [https://github.com/rsln-s/Importance-of-Kernel-Bandwidth-in-Quantum-Machine-Learning/](https://github.com/rsln-s/Importance-of-Kernel-Bandwidth-in-Quantum-Machine-Learning/).
 
+## Runtime measurement
+
+Runtime measurments can be performed with ``runtime_runner.py``. The script calls the C++ implementations which produce CSVs with timing information and evaluates the runtime of both implementations via random integer vectors. Settings for these runs can be set via the values in ites ``main`` method:
+
+- ``NS``: Numbers of qubits
+- ``EPS``: List of epsilon values (will be taken together with ``ETA`` to estimate the number of required shots)
+- ``PAIRS``: Number of pairs to evaluate per point
+- ``MIN_V, MAX_V``: Feature ranges for the inputs
+
+To reproduce the plots for the time measurements we performed use ``plot/runtimes.py`` (or see the contained plot). We provide the raw data of our experiments in ``data/runtime``. It contains measurements for the exact (deterministic) classical algorithm, the sampling-based algorithm and the statevector simulation.
+Additionally we also provide the QPU execution we use for this Figure 1 in the publication.

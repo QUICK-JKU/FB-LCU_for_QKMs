@@ -22,4 +22,9 @@ add_executable(dataset_runner datasets/kernel_eval/dataset_runner.cpp)
 target_include_directories(dataset_runner PRIVATE src)
 target_link_libraries(dataset_runner PRIVATE OpenMP::OpenMP_CXX)
 
+# Runtime comparison runner entrypoint
+add_executable(runtime_runner test/runtime_eval.cpp)
+target_include_directories(runtime_runner PRIVATE src)
+target_link_libraries(runtime_runner PRIVATE OpenMP::OpenMP_CXX)
+
 
